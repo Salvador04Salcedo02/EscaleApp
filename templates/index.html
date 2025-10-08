@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Análisis Excel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de Análisis de Archivos Excel</h1>
+        
+        <!-- Formulario para subir archivo Excel -->
+        <form method="POST" enctype="multipart/form-data">
+            <label for="excel_file">Seleccione un archivo Excel:</label>
+            <input type="file" name="excel_file" id="excel_file" accept=".xlsx, .xls" required>
+            <button type="submit">Subir y Analizar</button>
+        </form>
+
+        {% if total_rows is not none %}
+        <h2>El archivo contiene {{ total_rows }} filas.</h2>
+        {% endif %}
+    </div>
+</body>
+</html>

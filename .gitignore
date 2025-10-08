@@ -1,0 +1,15 @@
+# Ignorar entorno virtual
+env/
+
+# Ignorar archivos de configuración de sistema y editor
+.vscode/
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Archivos de logs
+*.log
+
+# Archivos de caché
+*.db
