@@ -1,0 +1,5 @@
+- [x] Add helper function to retrieve table schema (columns and data types) from INFORMATION_SCHEMA.COLUMNS
+- [ ] Modify insert_data logic to validate selected columns against existing table schema if table exists
+- [ ] Add data type compatibility checks (e.g., numeric data for numeric columns)
+- [ ] Update error messages for validation failures
+- [ ] Test the validation with sample data

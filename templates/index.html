@@ -3,22 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de Análisis Excel</title>
+    <title>Dashboard de Excel a SQL Server</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
 </head>
 <body>
     <div class="container">
-        <h1>Formulario de Análisis de Archivos Excel</h1>
-        
+        <h1>Dashboard de Excel a SQL Server</h1>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
         <!-- Formulario para subir archivo Excel -->
         <form method="POST" enctype="multipart/form-data">
             <label for="excel_file">Seleccione un archivo Excel:</label>
             <input type="file" name="excel_file" id="excel_file" accept=".xlsx, .xls" required>
-            <button type="submit">Subir y Analizar</button>
+            <button type="submit">Subir y Previsualizar</button>
         </form>
 
-        {% if total_rows is not none %}
-        <h2>El archivo contiene {{ total_rows }} filas.</h2>
+        {% if columns %}
+        <h2>Vista Previa de los Datos</h2>
+        <p>Selecciona las columnas a insertar:</p>
+        <form method="POST">
+            <table>
+                <thead>
+                    <tr>
+                        {% for col in columns %}
+                        <th>
+                            <input type="checkbox" name="columns" value="{{ col }}" checked>
+                            {{ col }}
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        {% for cell in row %}
+                        <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <label for="table_name">Nombre de la tabla:</label>
+            <input type="text" name="table_name" id="table_name" placeholder="ej: mi_tabla" required>
+            <button type="submit" name="insert_data" value="1">Insertar Datos en BD</button>
+        </form>
         {% endif %}
     </div>
 </body>
